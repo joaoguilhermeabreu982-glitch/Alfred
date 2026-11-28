@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alfred</title>
+
+<!-- Biblioteca do Modelo 3D -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+<!-- Biblioteca de Ícones (FontAwesome) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0b0c; color: #e8e5df; font-family: Georgia, serif; min-height: 100vh; padding: 30px; }
+.container { max-width: 1200px; margin: auto; }
+
+/* CABEÇALHO MAIS LIMPO */
+header { display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #4a3b2b; padding-bottom: 20px; }
+.status { color: #91a9bd; font-size: 14px; letter-spacing: 1px; }
+
+main { display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px; margin-top: 35px; }
+.panel { background: #141517; border: 1px solid #332a22; border-radius: 14px; padding: 25px; display: flex; flex-direction: column; }
+
+/* TÍTULO ALFRED DENTRO DO PAINEL */
+h1.titulo-painel { font-size: 32px; letter-spacing: 8px; font-weight: normal; color: #d4af37; text-align: center; margin-top: 0; margin-bottom: 20px; }
+
+/* O CONTAINER DO 3D */
+.avatar { flex: 1; min-height: 400px; background: radial-gradient(circle, #3b161a 0%, #141517 80%); border-radius: 12px; display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid #4a3b2b; box-shadow: inset 0 0 40px rgba(0,0,0,0.8); position: relative; }
+.avatar model-viewer { width: 100%; height: 100%; display: block; background: transparent; }
+
+/* NOVO: RODAPÉ COM DATA E HORA DENTRO DO PAINEL */
+.info-painel { display: flex; justify-content: space-between; margin-top: 15px; padding: 0 10px; }
+.info-painel .status { font-size: 15px; color: #d4af37; font-weight: bold; letter-spacing: 1px; }
+
+h2 { font-weight: normal; color: #c4b5a3; margin-top: 0; }
+button { width: 100%; background: #1a1c1f; border: 1px solid #4a3b2b; color: #e8e5df; padding: 18px; border-radius: 10px; margin-top: 12px; font-family: inherit; font-size: 16px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
+button:hover { background: #2a1d1f; border-color: #d4af37; color: #ffffff; }
+button.ligado { background: #3b161a; border-color: #d4af37; color: #d4af37; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+footer { margin-top: 30px; text-align: center; color: #737b82; font-size: 13px; }
+@media (max-width: 750px) { main { grid-template-columns: 1fr; } }
+
+/* ESTILOS PARA A CAIXA DE TEXTO DA IA */
+.caixa-ia { display: flex; gap: 10px; margin-top: 12px; }
+.caixa-ia input { flex: 1; padding: 15px; border-radius: 10px; border: 1px solid #4a3b2b; background: #1a1c1f; color: #fff; font-family: inherit; font-size: 16px; outline: none; }
+.caixa-ia input:focus { border-color: #d4af37; }
+.caixa-ia button { width: auto; margin-top: 0; padding: 15px 25px; }
+#resposta-ia { margin-top: 15px; font-size: 15px; color: #d4af37; line-height: 1.5; min-height: 45px; font-style: italic; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- CABEÇALHO AGORA SÓ COM O STATUS -->
+<header>
+    <div class="status" id="status-sistema">● SISTEMA ONLINE</div>
+</header>
+
+<main>
+
+<!-- PAINEL ESQUERDO (ALFRED) -->
+<section class="panel">
+    <h1 class="titulo-painel">ALFRED</h1>
+
+    <div class="avatar">
+        <model-viewer
+            src="Android-Head-Bust.glb"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            exposure="1"
+            camera-orbit="0deg 75deg 120%"
+            alt="Modelo 3D do Alfred">
+        </model-viewer>
+    </div>
+
+    <!-- NOVO: DATA E HORA AQUI EMBAIXO -->
+    <div class="info-painel">
+        <div class="status" id="data">● --/--/----</div>
+        <div class="status" id="relogio">● --:--:--</div>
+    </div>
+</section>
+
+<!-- PAINEL DIREITO (CONTROLES) -->
+<section class="panel">
+    <h2>Ambiente</h2>
+
+    <button id="btn-iluminacao"><i class="fa-solid fa-lightbulb"></i> Iluminação</button>
+    <button id="btn-ar"><i class="fa-solid fa-snowflake"></i> Ar-condicionado</button>
+    <button id="btn-tv"><i class="fa-solid fa-tv"></i> Televisão</button>
+    <button id="btn-led"><i class="fa-solid fa-wand-magic-sparkles"></i> LED Ambiente</button>
+
+    <h2 style="margin-top:30px">Assistente</h2>
+
+    <button id="btn-conversar"><i class="fa-solid fa-microphone"></i> Ativar Escuta Contínua</button>
+
+    <div class="caixa-ia">
+        <input type="text" id="input-pergunta" placeholder="Digite sua pergunta...">
+        <button id="btn-enviar-ia"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+    </div>
+    <div id="resposta-ia"></div>
+</section>
+
+</main>
+
+<footer>
+    ALFRED PERSONAL SYSTEM · VERSÃO 0.1
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

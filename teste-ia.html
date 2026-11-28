@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Teste de IA</title>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://cdn.jsdelivr.net/npm/@google/genai@1.5.0/+esm"
+  }
+}
+</script>
+</head>
+<body>
+<h1>Testando o Cérebro do Alfred...</h1>
+<div id="resposta" style="font-size: 20px; margin-top: 20px; color: blue;">Aguardando...</div>
+
+<script type="module">
+    import { GoogleGenAI } from '@google/genai';
+
+    // ⚠️ COLE SUA CHAVE AQUI DENTRO DAS ASPAS ⚠️
+    const chaveAPI = "AQ.Ab8RN6KmPyyxXkuzRYuXSA7VTDBFj1CofFaNCkh5FhtbTc2cZw";
+
+    async function testarIA() {
+        // Inicializa o Gemini com a sua chave
+        const ai = new GoogleGenAI({ apiKey: chaveAPI });
+        
+        try {
+            // Faz uma pergunta simples
+            const resposta = await ai.models.generateContent({
+                model: 'gemini-3.8-flash',
+                contents: "Diga apenas a frase: Conexão com o cérebro estabelecida com sucesso, senhor."
+            });
+            
+            // Mostra a resposta na tela
+            document.getElementById('resposta').innerText = resposta.text;
+        } catch (erro) {
+            console.error(erro);
+            document.getElementById('resposta').innerText = "Erro na conexão. Verifique a chave.";
+        }
+    }
+
+    testarIA();
+</script>
+</body>
+</html>

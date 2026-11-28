@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0a0b0c; /* Fundo geral mais escuro e profundo */
+    color: #e8e5df;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #4a3b2b; /* Linha em tom dourado envelhecido */
+    padding-bottom: 20px;
+}
+
+h1 {
+    font-size: 28px;
+    letter-spacing: 5px;
+    font-weight: normal;
+    color: #d4af37; /* Dourado clássico */
+}
+
+.status {
+    color: #91a9bd;
+    font-size: 13px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.panel {
+    background: #141517;
+    border: 1px solid #332a22;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.avatar {
+    height: 400px;
+    /* Gradiente radial: centro vinho escuro para as bordas escuras */
+    background: radial-gradient(circle, #3b161a 0%, #141517 80%);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid #4a3b2b; /* Detalhe dourado na moldura */
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.8); /* Sombra interna para dar profundidade */
+}
+
+.avatar model-viewer {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+}
+
+h2 {
+    font-weight: normal;
+    color: #c4b5a3; /* Tom mais clássico para os títulos */
+}
+
+button {
+    width: 100%;
+    background: #1a1c1f;
+    border: 1px solid #4a3b2b; /* Borda dourada */
+    color: #e8e5df;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transição suave ao passar o mouse */
+}
+
+button:hover {
+    background: #2a1d1f;
+    border-color: #d4af37; /* Fica dourado de verdade ao passar o mouse */
+    color: #ffffff;
+}
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #737b82;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}

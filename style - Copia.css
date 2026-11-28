@@ -1,0 +1,11 @@
+.alfred-image {
+    width: 260px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}model-viewer {
+    width: 300px;
+    height: 300px;
+    display: block;
+    margin: 0 auto;
+}
